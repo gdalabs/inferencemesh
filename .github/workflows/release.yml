@@ -39,7 +39,7 @@ jobs:
           # macos-15-intel is the last x86_64 image Actions offers, and it goes
           # away in August 2027; after that this row has no runner at all.
           - { os: macos-15-intel, target: darwin-x64,  ext: '' }
-          - { os: macos-14,       target: darwin-arm64, ext: '' }
+          - { os: macos-15,       target: darwin-arm64, ext: '' }
           - { os: windows-latest, target: win32-x64,   ext: '.exe' }
     runs-on: ${{ matrix.os }}
     steps:
