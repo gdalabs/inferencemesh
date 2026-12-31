@@ -86,6 +86,10 @@ export class Router {
       // specific model has already overridden the profile. Privacy, capability
       // and context above are correctness and still apply — a pin may not be
       // used to smuggle confidential text into a public-tier provider.
+      if (req.zeroCostOnly && !isFree(c.model)) {
+        rejected.push({ key: c.key, reason: 'request: zero-cost-only rejects non-zero or unknown price' });
+        continue;
+      }
       if (!req.pin) {
         if (profile.freeOnly && !isFree(c.model)) {
           rejected.push({ key: c.key, reason: `profile ${profile.name}: not free` });

@@ -201,6 +201,7 @@ export async function handleRequest(req: Request, opts: GatewayOptions): Promise
       id: p.id,
       summary: p.summary,
       freeTierNote: p.freeTierNote,
+      freeTierEvidence: p.freeTierEvidence,
       signupUrl: p.signupUrl,
       signupSteps: p.signupSteps,
       keyPrefix: p.keyPrefix,
@@ -322,7 +323,10 @@ export async function handleRequest(req: Request, opts: GatewayOptions): Promise
         return json(errorBody(err.message, err.code, err.rejected), err.status, ch);
       }
       if (err instanceof MeshError) {
-        return json(errorBody(err.message, err.code, err.detail), err.status, ch);
+        const detail = err.detail && typeof err.detail === 'object' ? err.detail as { retryAfterMs?: unknown } : undefined;
+        const retryAfterMs = err.code === 'free_quota_exhausted' && typeof detail?.retryAfterMs === 'number' ? detail.retryAfterMs : undefined;
+        const retryHeaders: Record<string, string> = retryAfterMs === undefined ? {} : { 'retry-after': String(Math.max(1, Math.ceil(retryAfterMs / 1000))) };
+        return json(errorBody(err.message, err.code, err.detail), err.status, { ...retryHeaders, ...ch });
       }
       const message = err instanceof Error ? err.message : String(err);
       return json(errorBody(message, 'internal_error'), 500, ch);

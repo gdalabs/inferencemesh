@@ -936,7 +936,7 @@
       "maxPrivacy": "internal",
       "signupUrl": "https://openrouter.ai/keys",
       "summary": "Many models with one key; only free-tier models are registered.",
-      "freeTierNote": "No charges while using only free models.",
+      "freeTierNote": "Only models with explicit zero input and output token prices qualify. Current shipped IDs are retained for compatibility but disabled pending per-ID verification against the official catalog.",
       "keyPrefix": "sk-or-v1-",
       "signupSteps": {
         "ja": [
@@ -992,7 +992,9 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true,
+          "note": "2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified."
         },
         {
           "id": "nvidia/nemotron-3-super-120b-a12b:free",
@@ -1018,7 +1020,9 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true,
+          "note": "2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified."
         },
         {
           "id": "google/gemma-4-31b-it:free",
@@ -1048,12 +1052,14 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true,
+          "note": "2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified."
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
           "label": "Nemotron 3.5 Lightning (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1065,12 +1071,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
           "label": "Nemotron 3.5 Super VL (OpenRouter free)",
-          "note": "2026-10-15 probe: reachable. Catalog claims image/video input but only text observed, so no vision capability until measured",
+          "note": "2026-10-15 probe: reachable. Catalog claims image/video input but only text observed, so no vision capability until measured; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1082,12 +1089,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "google/gemma-4-26b-a4b-it:free",
           "label": "Gemma 4 26B (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1099,12 +1107,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "poolside/laguna-s-2.1:free",
           "label": "Laguna S 2.1 (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1117,12 +1126,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "poolside/laguna-xs-2.1:free",
           "label": "Laguna XS 2.1 (OpenRouter free)",
-          "note": "2026-10-10 probe: first attempt 429, retry reachable; only text observed",
+          "note": "2026-10-10 probe: first attempt 429, retry reachable; only text observed; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1135,12 +1145,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "cohere/north-mini-code:free",
           "label": "North Mini Code (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; code NOT observed (probe sends text only), so no code capability",
+          "note": "2026-10-10 probe: reachable; code NOT observed (probe sends text only), so no code capability; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1152,12 +1163,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "label": "Nemotron 3 Nano Omni (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1169,12 +1181,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "nvidia/nemotron-3.5-content-safety:free",
           "label": "Nemotron 3.5 Content Safety (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable (it is a safety classifier, usefulness unrated)",
+          "note": "2026-10-10 probe: reachable (it is a safety classifier, usefulness unrated); 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1186,12 +1199,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "dots-studio/dots-3-note-preview:free",
           "label": "Dots 3 Note Preview (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1203,12 +1217,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "liquid/lfm-2.5-2.6b:free",
           "label": "LFM 2.5 2.6B (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "capabilities": [
             "text"
           ],
@@ -1220,12 +1235,13 @@
           "quota": {
             "requestsPerMinute": 20,
             "requestsPerDay": 50
-          }
+          },
+          "disabled": true
         },
         {
           "id": "apodex/apodex-1.1-mini:free",
           "label": "Apodex 1.1 Mini (OpenRouter free)",
-          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text",
+          "note": "2026-10-10 probe: reachable; only text observed so capabilities stay at text; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "disabled": true,
           "$comment": "2026-10-15: catalog no longer lists this id at all and probe got 404 'No endpoints found'. Left the free tier 5 days after registration; disabled rather than deleted so the disappearance stays visible.",
           "capabilities": [
@@ -1244,7 +1260,7 @@
         {
           "id": "inclusionai/ling-3.1-flash",
           "label": "Ling 3.1 Flash (OpenRouter, zero-price, no :free suffix)",
-          "note": "2026-10-10 probe: reachable. No :free suffix so the 20/50 free-variant cap may not apply; quota left unset rather than guessed",
+          "note": "2026-10-10 probe: reachable. No :free suffix so the 20/50 free-variant cap may not apply; quota left unset rather than guessed; 2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified.",
           "disabled": true,
           "$comment": "2026-10-15: catalog now prices this at $0.000000075 in / $0.000000225 out — left the free tier 5 days after registration. Paid entries are not shipped, so disabled rather than repriced; probe still answers, which is expected for a paid id.",
           "capabilities": [
@@ -1281,9 +1297,19 @@
             "requestsPerDay": 50
           },
           "disabled": true,
-          "$comment": "2026-08-22: probe got 404 \"unavailable for free — the paid version is available now\". Left the free tier; disabled rather than deleted so the disappearance stays visible."
+          "$comment": "2026-08-22: probe got 404 \"unavailable for free — the paid version is available now\". Left the free tier; disabled rather than deleted so the disappearance stays visible.",
+          "note": "2026-12-28 official catalog recheck: explicit $0 input and output pricing was not established for this shipped ID; disabled until verified."
         }
-      ]
+      ],
+      "freeTierEvidence": {
+        "checkedAt": "2026-12-28",
+        "refreshMethod": "Fetch the official /api/v1/models catalog and compare every stored ID. Keep an entry routable only when both prompt and completion prices are explicitly 0; verify :free quota terms from the official collection and limits pages. Missing or positive prices stay disabled.",
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models",
+          "https://openrouter.ai/collections/free-models/",
+          "https://openrouter.ai/docs/api_reference/limits"
+        ]
+      }
     },
     {
       "id": "ovhcloud",

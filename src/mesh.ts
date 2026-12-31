@@ -238,6 +238,7 @@ interface AttemptContext {
    * queueing being added latency on a request that already had its shot.
    */
   reached: boolean;
+  retryAfterMs: number[];
 }
 
 export class InferenceMesh {
@@ -344,10 +345,14 @@ export class InferenceMesh {
       attempts: [],
       started: Date.now(),
       reached: false,
+      retryAfterMs: [],
     };
     const saturated: ScoredCandidate[] = [];
+    // An explicit zero-cost request must exhaust every eligible free candidate
+    // before it can report that the free pool is empty.
+    const maxAttempts = routeReq.zeroCostOnly ? decision.ranked.length : this.maxAttempts;
 
-    for (const scored of decision.ranked.slice(0, this.maxAttempts)) {
+    for (const scored of decision.ranked.slice(0, maxAttempts)) {
       const { provider, key } = scored.candidate;
       // A busy provider is a reason to try somebody else, not a reason to wait.
       // Queueing here would spend the fallback chain's whole point on patience.
@@ -387,6 +392,13 @@ export class InferenceMesh {
 
     await this.ledger.flush();
     this.onEvent({ type: 'exhausted', profile: decision.profile.name });
+    const allTriedCandidatesWereRateLimited = decision.ranked.length <= maxAttempts && ctx.attempts.length > 0 &&
+      ctx.attempts.every((a) => a.status === 429 || a.error.startsWith('quota:'));
+    if (allTriedCandidatesWereRateLimited) {
+      const retryAfterMs = ctx.retryAfterMs.length ? Math.min(...ctx.retryAfterMs) : undefined;
+      throw new MeshError('all eligible candidates are rate limited or out of free quota; wait and retry', 429,
+        'free_quota_exhausted', { attempts: ctx.attempts, rejected: decision.rejected, ...(retryAfterMs === undefined ? {} : { retryAfterMs }) });
+    }
     throw new MeshError(
       `all ${ctx.attempts.length} attempt(s) failed: ` +
         ctx.attempts.map((a) => `${a.key} (${a.status ?? '-'}: ${a.error})`).join('; '),
@@ -436,6 +448,8 @@ export class InferenceMesh {
         );
         if (!admittedProvider.ok) {
           const reason = `account ${admittedProvider.reason}`;
+          const wait = await this.ledger.retryAfterMs(candidate.provider.id, providerQuota, ctx.estimated);
+          if (wait !== undefined) ctx.retryAfterMs.push(wait);
           attempts.push({ key, error: `quota: ${reason}`, ms: 0 });
           this.onEvent({ type: 'attempt', key, error: reason });
           return undefined;
@@ -446,6 +460,8 @@ export class InferenceMesh {
       const admitted = await this.ledger.admit(key, candidate.model.quota, ctx.estimated);
       if (!admitted.ok) {
         await giveBack();
+        const wait = await this.ledger.retryAfterMs(key, candidate.model.quota, ctx.estimated);
+        if (wait !== undefined) ctx.retryAfterMs.push(wait);
         attempts.push({ key, error: `quota: ${admitted.reason}`, ms: 0 });
         this.onEvent({ type: 'attempt', key, error: admitted.reason ?? 'quota' });
         return undefined;
@@ -537,8 +553,9 @@ export class InferenceMesh {
         await giveBack();
         const pe = err instanceof ProviderError ? err : undefined;
         this.health.failure(key, pe?.retryAfterMs);
+        if (pe?.status === 429 && pe.retryAfterMs !== undefined) ctx.retryAfterMs.push(pe.retryAfterMs);
         const message = err instanceof Error ? err.message : String(err);
-        attempts.push({ key, ...(pe ? { status: pe.status } : {}), error: message, ms });
+        attempts.push({ key, ...(pe ? { status: pe.status } : {}), error: message, ms, ...(pe?.retryAfterMs === undefined ? {} : { retry_after_ms: pe.retryAfterMs }) });
         this.onEvent({ type: 'failure', key, ...(pe ? { status: pe.status } : {}), error: message, ms });
 
         // A malformed request fails identically everywhere. Walking the chain

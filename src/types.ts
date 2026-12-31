@@ -149,6 +149,15 @@ export interface ModelEntry {
   disabled?: boolean;
 }
 
+export interface FreeTierEvidence {
+  /** Official source used to confirm the free-tier terms and current price. */
+  sourceUrls: string[];
+  /** YYYY-MM-DD date the source was checked. */
+  checkedAt: string;
+  /** Reproducible steps for refreshing the evidence. */
+  refreshMethod: string;
+}
+
 export interface ProviderConfig {
   id: string;
   kind: ProviderKind;
@@ -183,6 +192,8 @@ export interface ProviderConfig {
   summary?: string;
   /** Shown during setup: what it costs and what the free tier allows. */
   freeTierNote?: string;
+  /** Provenance and refresh instructions for the advertised free tier. */
+  freeTierEvidence?: FreeTierEvidence;
   /**
    * What the key looks like, e.g. 'nvapi-'. Used for an instant client-side
    * sanity check so someone who copied the wrong string off the page is told
@@ -304,6 +315,8 @@ export interface RouteRequest {
   mask?: string[];
   /** Estimated tokens for this call; used for token-quota admission. */
   estimatedTokens?: number;
+  /** Reject every non-zero or unpriced candidate, including an explicit pin. */
+  zeroCostOnly?: boolean;
 }
 
 export interface ScoredCandidate {
@@ -394,7 +407,7 @@ export interface MeshTrace {
   served_by: string;
   profile: string;
   /** Keys tried and failed, in order. */
-  attempts: Array<{ key: string; status?: number; error: string; ms: number }>;
+  attempts: Array<{ key: string; status?: number; error: string; ms: number; retry_after_ms?: number }>;
   latency_ms: number;
   /** USD, computed from usage and the registry price. 0 for free tiers. */
   cost_usd: number;

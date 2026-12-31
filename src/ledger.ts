@@ -149,6 +149,29 @@ export class QuotaLedger {
     return { ok: true };
   }
 
+  /** Milliseconds until a currently exhausted local quota can admit a request. */
+  async retryAfterMs(key: string, quota: Quota | undefined, estimatedTokens = 0): Promise<number | undefined> {
+    if (!quota) return undefined;
+    const now = this.now();
+    const state = await this.ensure();
+    const rec = this.entry(state, key, now);
+    const waits: number[] = [];
+    if (quota.requestsPerMinute !== undefined && quota.requestsPerMinute > 0 && rec.recent.length >= quota.requestsPerMinute) {
+      const slotsToFree = rec.recent.length - quota.requestsPerMinute + 1;
+      waits.push(Math.max(0, (rec.recent[slotsToFree - 1] ?? now) + 60_000 - now));
+    }
+    const untilUtcDay = (): number => {
+      const d = new Date(now);
+      return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - now;
+    };
+    if (quota.requestsPerDay !== undefined && quota.requestsPerDay > 0 && rec.dayRequests >= quota.requestsPerDay) waits.push(untilUtcDay());
+    if (quota.tokensPerDay !== undefined && quota.tokensPerDay > 0 && rec.dayTokens + estimatedTokens > quota.tokensPerDay) {
+      if (estimatedTokens > quota.tokensPerDay) return undefined;
+      waits.push(untilUtcDay());
+    }
+    return waits.length ? Math.max(...waits) : undefined;
+  }
+
   /** Give back a reservation whose attempt never reached the provider. */
   async refund(key: string): Promise<void> {
     const state = await this.ensure();
